@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Jogos{% endblock %}
+
+{% block content %}
+<h2>Jogos</h2>
+<a href="{{ url_for('main.novo_jogo') }}" class="btn btn-primary mb-3">Novo Jogo</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Ano de Lançamento</th>
+            <th>Gênero</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for jogo in jogos %}
+        <tr>
+            <td>{{ jogo.id }}</td>
+            <td>{{ jogo.titulo }}</td>
+            <td>{{ jogo.ano_lancamento or 'N/A' }}</td>
+            <td>{{ jogo.genero.nome if jogo.genero else 'N/A' }}</td>
+            <td>
+                <a href="{{ url_for('main.editar_jogo', id=jogo.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('main.deletar_jogo', id=jogo.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza?')">Deletar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

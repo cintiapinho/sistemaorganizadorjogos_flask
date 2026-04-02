@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Gêneros{% endblock %}
+
+{% block content %}
+<h2>Gêneros</h2>
+<a href="{{ url_for('main.novo_genero') }}" class="btn btn-primary mb-3">Novo Gênero</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for genero in generos %}
+        <tr>
+            <td>{{ genero.id }}</td>
+            <td>{{ genero.nome }}</td>
+            <td>
+                <a href="{{ url_for('main.editar_genero', id=genero.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('main.deletar_genero', id=genero.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza?')">Deletar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

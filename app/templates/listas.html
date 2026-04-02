@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Listas{% endblock %}
+
+{% block content %}
+<h2>Listas</h2>
+<a href="{{ url_for('main.nova_lista') }}" class="btn btn-primary mb-3">Nova Lista</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lista in listas %}
+        <tr>
+            <td>{{ lista.id }}</td>
+            <td>{{ lista.nome }}</td>
+            <td>{{ lista.descricao or 'N/A' }}</td>
+            <td>
+                <a href="{{ url_for('main.editar_lista', id=lista.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('main.deletar_lista', id=lista.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza?')">Deletar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

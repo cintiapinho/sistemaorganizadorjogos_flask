@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Novo Jogo{% endblock %}
+
+{% block content %}
+<h2>Novo Jogo</h2>
+<form method="post">
+    <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" class="form-control" id="titulo" name="titulo" required>
+    </div>
+    <div class="mb-3">
+        <label for="ano_lancamento" class="form-label">Ano de Lançamento</label>
+        <input type="number" class="form-control" id="ano_lancamento" name="ano_lancamento">
+    </div>
+    <div class="mb-3">
+        <label for="genero_id" class="form-label">Gênero</label>
+        <select class="form-control" id="genero_id" name="genero_id">
+            <option value="">Selecione um gênero</option>
+            {% for genero in generos %}
+            <option value="{{ genero.id }}">{{ genero.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{{ url_for('main.listar_jogos') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
